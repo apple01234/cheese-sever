@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* 눈누 한글 폰트 (기존 사이트에서 쓰던 폰트) */
+@font-face {
+  font-family: "HakgyoansimPuzzle";
+  src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimPuzzleTTF-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "April16thLife";
+  src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/2404-2@1.0/April16th-Life.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-display: "HakgyoansimPuzzle", var(--font-sans);
+  --font-hand: "April16thLife", var(--font-sans);
+
+  --color-ink: #120f0a;
+  --color-ink-2: #1b1710;
+  --color-ink-3: #262016;
+  --color-cheese: #ffc93c;
+  --color-cheese-deep: #f5a300;
+  --color-cheese-soft: #ffe7a3;
+  --color-grass: #6fcf3f;
+  --color-dirt: #8a5a35;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-rise: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink text-cheese-soft/90 font-sans antialiased;
+    word-break: keep-all; /* 한글 단어 단위 줄바꿈 */
+  }
+  ::selection {
+    @apply bg-cheese text-ink;
+  }
+}
+
+@layer components {
+  /* 마인크래프트 느낌의 픽셀 테두리 */
+  .pixel-border {
+    box-shadow:
+      0 0 0 2px var(--color-ink),
+      0 0 0 4px var(--color-cheese),
+      6px 6px 0 4px var(--color-ink);
+  }
+  .card {
+    @apply rounded-2xl border border-cheese/15 bg-ink-2/80 backdrop-blur;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-xl bg-cheese px-5 py-3 font-bold text-ink
+      transition hover:-translate-y-0.5 hover:bg-cheese-soft active:translate-y-0;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-xl border border-cheese/40 px-5 py-3 font-bold text-cheese
+      transition hover:-translate-y-0.5 hover:bg-cheese/10;
+  }
+  .cheese-holes {
+    background-color: var(--color-ink);
+    background-image:
+      radial-gradient(circle at 20% 30%, rgb(255 201 60 / 0.06) 0 60px, transparent 61px),
+      radial-gradient(circle at 80% 10%, rgb(255 201 60 / 0.05) 0 90px, transparent 91px),
+      radial-gradient(circle at 65% 75%, rgb(255 201 60 / 0.04) 0 120px, transparent 121px),
+      radial-gradient(circle at 10% 90%, rgb(255 201 60 / 0.05) 0 70px, transparent 71px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,9 @@
+# 예전 .html 주소 호환
+/index.html     /            301
+/contents.html  /contents/   301
+/generic.html   /info/       301
+/donate.html    /donate/     301
+/rules.html     /rules/      301
+/system.html    /system/     301
+/gargar.html    /credits/    301
+/elements.html  /contact/    301
