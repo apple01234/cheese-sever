@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* 눈누 한글 폰트 (기존 사이트에서 쓰던 폰트) */
+/* 눈누 한글 폰트 (기존 사이트 아이덴티티 유지) */
 @font-face {
   font-family: "HakgyoansimPuzzle";
   src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimPuzzleTTF-Black.woff2") format("woff2");
@@ -15,29 +15,41 @@
 }
 
 @theme {
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
   --font-display: "HakgyoansimPuzzle", var(--font-sans);
   --font-hand: "April16thLife", var(--font-sans);
 
-  --color-ink: #120f0a;
-  --color-ink-2: #1b1710;
-  --color-ink-3: #262016;
-  --color-cheese: #ffc93c;
-  --color-cheese-deep: #f5a300;
-  --color-cheese-soft: #ffe7a3;
-  --color-grass: #6fcf3f;
-  --color-dirt: #8a5a35;
+  /* 서브컬처 게임 공식 사이트 팔레트 */
+  --color-ink: #0d1019;
+  --color-ink-2: #151a28;
+  --color-ink-3: #1e2538;
+  --color-line: #2a344d;
 
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-rise: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --color-cheese: #ffd02c;
+  --color-cheese-deep: #f59e0b;
+  --color-cheese-soft: #fff2be;
+  --color-paper: #f4f6fb;
+  --color-muted: #9aa7c4;
+
+  --color-grass: #00e676;
+  --color-sky: #38bdf8;
+  --color-danger: #ff4d6d;
+
+  --animate-float: float 5.5s ease-in-out infinite;
+  --animate-rise: rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-pop: pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(-2deg); }
-    50% { transform: translateY(-10px) rotate(2deg); }
+    0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+    50% { transform: translateY(-10px) rotate(1.5deg); }
   }
   @keyframes rise {
-    from { opacity: 0; transform: translateY(24px); }
+    from { opacity: 0; transform: translateY(18px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: scale(1); }
   }
 }
 
@@ -47,40 +59,115 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-ink text-cheese-soft/90 font-sans antialiased;
-    word-break: keep-all; /* 한글 단어 단위 줄바꿈 */
+    @apply bg-ink text-paper font-sans antialiased;
+    word-break: keep-all;
+    line-height: 1.72;
+  }
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
   }
   ::selection {
     @apply bg-cheese text-ink;
   }
+  :focus-visible {
+    outline: 2px solid var(--color-cheese);
+    outline-offset: 2px;
+  }
 }
 
 @layer components {
-  /* 마인크래프트 느낌의 픽셀 테두리 */
+  /* 서브컬처 HUD 모서리 컷 패널 */
+  .hud-panel {
+    position: relative;
+    background: linear-gradient(155deg, rgb(25 31 48 / 0.92), rgb(16 20 32 / 0.94));
+    border: 1px solid rgb(255 208 44 / 0.18);
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  }
+
+  .hud-panel-soft {
+    position: relative;
+    background: rgb(21 26 40 / 0.86);
+    border: 1px solid rgb(154 167 196 / 0.18);
+    border-radius: 14px;
+  }
+
+  .hud-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: rgb(255 208 44 / 0.12);
+    color: var(--color-cheese);
+    border: 1px solid rgb(255 208 44 / 0.35);
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  }
+
+  .btn-game {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.45rem;
+    font-weight: 800;
+    color: var(--color-ink);
+    background: linear-gradient(135deg, #ffe055 0%, #ffd02c 60%, #f5a300 100%);
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    transition: transform 180ms ease, filter 180ms ease;
+  }
+  .btn-game:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+  }
+  .btn-game:active {
+    transform: translateY(0);
+  }
+
+  .btn-hud {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.35rem;
+    font-weight: 700;
+    color: var(--color-paper);
+    background: rgb(30 37 56 / 0.75);
+    border: 1px solid rgb(255 208 44 / 0.38);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  }
+  .btn-hud:hover {
+    transform: translateY(-2px);
+    background: rgb(255 208 44 / 0.14);
+    border-color: var(--color-cheese);
+    color: var(--color-cheese-soft);
+  }
+
+  /* 서브컬처 게임 배경 그리드 + 대각선 포인트 */
+  .game-grid-bg {
+    background-color: var(--color-ink);
+    background-image:
+      linear-gradient(rgb(154 167 196 / 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(154 167 196 / 0.055) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .hazard-bar {
+    height: 6px;
+    background-image: repeating-linear-gradient(
+      -55deg,
+      rgb(255 208 44 / 0.85) 0 10px,
+      rgb(13 16 25 / 0.9) 10px 20px
+    );
+  }
+
+  /* 마인크래프트 픽셀 프레임 (민준님 이스터에그용) */
   .pixel-border {
     box-shadow:
       0 0 0 2px var(--color-ink),
       0 0 0 4px var(--color-cheese),
-      6px 6px 0 4px var(--color-ink);
-  }
-  .card {
-    @apply rounded-2xl border border-cheese/15 bg-ink-2/80 backdrop-blur;
-  }
-  .btn {
-    @apply inline-flex items-center gap-2 rounded-xl bg-cheese px-5 py-3 font-bold text-ink
-      transition hover:-translate-y-0.5 hover:bg-cheese-soft active:translate-y-0;
-  }
-  .btn-ghost {
-    @apply inline-flex items-center gap-2 rounded-xl border border-cheese/40 px-5 py-3 font-bold text-cheese
-      transition hover:-translate-y-0.5 hover:bg-cheese/10;
-  }
-  .cheese-holes {
-    background-color: var(--color-ink);
-    background-image:
-      radial-gradient(circle at 20% 30%, rgb(255 201 60 / 0.06) 0 60px, transparent 61px),
-      radial-gradient(circle at 80% 10%, rgb(255 201 60 / 0.05) 0 90px, transparent 91px),
-      radial-gradient(circle at 65% 75%, rgb(255 201 60 / 0.04) 0 120px, transparent 121px),
-      radial-gradient(circle at 10% 90%, rgb(255 201 60 / 0.05) 0 70px, transparent 71px);
+      6px 6px 0 4px rgb(0 0 0 / 0.55);
   }
 }
 

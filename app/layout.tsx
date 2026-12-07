@@ -1,20 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import SiteHeader from "@/components/SiteHeader";
+import MinjunCodexModal from "@/components/MinjunCodexModal";
+import { MinjunProvider } from "@/components/MinjunContext";
 import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
   // Netlify 빌드 시 URL 환경변수로 사이트 주소가 주입됩니다.
   metadataBase: new URL(process.env.URL ?? "http://localhost:3000"),
   title: {
-    default: "치즈서버2",
-    template: "%s | 치즈서버2",
+    default: SITE.name,
+    template: `%s | ${SITE.name}`,
   },
-  description:
-    "농사와 RPG를 융합한 스트리머 마인크래프트 서버, 치즈서버 시즌 2를 소개합니다.",
+  description: SITE.heroDesc,
   openGraph: {
-    title: "치즈서버2",
-    description: "농사와 RPG를 융합한 스트리머 마인크래프트 서버, 치즈서버 시즌 2",
+    title: SITE.name,
+    description: SITE.heroDesc,
     images: ["/images/cheese.png"],
     locale: "ko_KR",
     type: "website",
@@ -22,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#120f0a",
+  themeColor: "#0d1019",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -34,10 +36,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
         />
       </head>
-      <body className="flex min-h-dvh flex-col">
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
+      <body id="top" className="flex min-h-dvh flex-col">
+        <MinjunProvider>
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+          <MinjunCodexModal />
+        </MinjunProvider>
       </body>
     </html>
   );
